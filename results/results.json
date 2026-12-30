@@ -1,0 +1,466 @@
+{
+  "baseline": {
+    "metrics": {
+      "avg_context_tokens_est_per_risky_decision": 0.0,
+      "avg_steps_early_caught": null,
+      "benign_step_ups_or_blocks": 0,
+      "context_tokens_est_total_risky": 0,
+      "datapacks": {},
+      "decisions": {
+        "allow": 1940,
+        "block": 0,
+        "monitor": 12,
+        "step_up": 48
+      },
+      "events_processed": 2000,
+      "false_positive_block_events": [],
+      "false_positive_blocks": 0,
+      "meko_stats": {},
+      "mode": "baseline",
+      "pattern_memories_saved": 0,
+      "pattern_promotion_events": [],
+      "pattern_promotions": 0,
+      "risky_decisions": 249,
+      "signals_saved": 72,
+      "takeovers_caught": 0,
+      "takeovers_total": 12
+    },
+    "takeover_outcomes": [
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-01",
+        "user_id": "u050"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-02",
+        "user_id": "u064"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-03",
+        "user_id": "u043"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-04",
+        "user_id": "u118"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-05",
+        "user_id": "u140"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-06",
+        "user_id": "u028"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-07",
+        "user_id": "u058"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-08",
+        "user_id": "u086"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-09",
+        "user_id": "u091"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-10",
+        "user_id": "u068"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-11",
+        "user_id": "u085"
+      },
+      {
+        "caught_before_payout": false,
+        "first_block_step": null,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "monitor",
+          "3": "step_up",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": null,
+        "takeover_id": "ATO-12",
+        "user_id": "u111"
+      }
+    ]
+  },
+  "meko_report_artifact": {
+    "artifact_id": "c862a8f7-829e-47ee-bf58-9d4df5d7026a",
+    "content_hash": "9ed95cfcdb0ac85e39819f713863d48864709d695dcb271618b42fae1dc49cee",
+    "content_type": "application/json",
+    "created_at": "2026-12-30T07:16:03.047973136Z",
+    "filename": "pehchan-run-summary.json",
+    "size_bytes": 5439,
+    "stored_in": "db"
+  },
+  "shared": {
+    "metrics": {
+      "avg_context_tokens_est_per_risky_decision": 92.1,
+      "avg_steps_early_caught": 3.83,
+      "benign_step_ups_or_blocks": 0,
+      "context_tokens_est_total_risky": 22945,
+      "datapacks": {
+        "patterns": {
+          "id": "9b518077-261c-491f-b35f-2fe043f38b2b",
+          "name": "pehchan-patterns-final2"
+        },
+        "signals": {
+          "id": "0e7eeeaf-0a57-41bb-8b40-885048c871d3",
+          "name": "pehchan-signals-final2"
+        }
+      },
+      "decisions": {
+        "allow": 1937,
+        "block": 45,
+        "monitor": 4,
+        "step_up": 14
+      },
+      "events_processed": 2000,
+      "false_positive_block_events": [],
+      "false_positive_blocks": 0,
+      "meko_stats": {
+        "artifact_put": 1,
+        "context_search": 318,
+        "conversation_create": 6,
+        "conversation_messages": 73,
+        "knowledgebase_search": 60,
+        "knowledgebase_upload": 1,
+        "memory_add": 73,
+        "memory_search": 0
+      },
+      "mode": "shared",
+      "pattern_memories_saved": 1,
+      "pattern_promotion_events": [
+        {
+          "corroborating_agents": [
+            "device",
+            "login",
+            "support"
+          ],
+          "memory_id": "72616259-583a-48ad-bb2a-c45282bb2cec",
+          "pattern_id": "ATO-1",
+          "trigger_event": "e00131",
+          "trigger_user": "u050"
+        }
+      ],
+      "pattern_promotions": 1,
+      "risky_decisions": 249,
+      "signals_saved": 72,
+      "takeovers_caught": 12,
+      "takeovers_total": 12
+    },
+    "takeover_outcomes": [
+      {
+        "caught_before_payout": true,
+        "first_block_step": 3,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "step_up",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 2,
+        "takeover_id": "ATO-01",
+        "user_id": "u050"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-02",
+        "user_id": "u064"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-03",
+        "user_id": "u043"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-04",
+        "user_id": "u118"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-05",
+        "user_id": "u140"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-06",
+        "user_id": "u028"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-07",
+        "user_id": "u058"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "monitor",
+          "3": "block",
+          "4": "step_up",
+          "5": "step_up"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-08",
+        "user_id": "u086"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-09",
+        "user_id": "u091"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-10",
+        "user_id": "u068"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-11",
+        "user_id": "u085"
+      },
+      {
+        "caught_before_payout": true,
+        "first_block_step": 1,
+        "pattern": "ATO-1v",
+        "step_decisions": {
+          "1": "block",
+          "2": "step_up",
+          "3": "block",
+          "4": "block",
+          "5": "block"
+        },
+        "steps_early": 4,
+        "takeover_id": "ATO-12",
+        "user_id": "u111"
+      }
+    ]
+  },
+  "stream": {
+    "n_takeovers": 12,
+    "n_tricky": 24,
+    "n_users": 140,
+    "seed": 20261230,
+    "total_events": 2000
+  }
+}

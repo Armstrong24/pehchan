@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pehchan — agents that remember the attacker</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#0b1020;color:#e8ecf6}
+main{max-width:1080px;margin:auto;padding:24px}
+h1{font-size:2rem;margin:.2em 0} h2{margin-top:2em}
+.sub{color:#aab4cc} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:#151c33;border:1px solid #26325a;border-radius:14px;padding:18px}
+.card h3{margin-top:0} .meta{color:#93a2c4;font-size:.85em} .decision{font-size:1.1em}
+.expl{color:#c3cbdf} code{color:#ffd479} table{width:100%;border-collapse:collapse;background:#121a30}
+th,td{border:1px solid #26325a;padding:8px;text-align:left;vertical-align:top} th{background:#1a2442}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#16203c;border:1px solid #26325a;border-radius:12px;padding:14px;text-align:center}
+.stat b{font-size:1.6em;display:block} .warn{background:#2a2113;border-color:#6b5320;border-radius:12px;padding:14px}
+a{color:#8ec5ff}
+</style></head><body><main>
+<p class='sub'>ContextCon · Challenge 3: Remember the Attacker · synthetic-data demo</p>
+<h1>Pehchan — agents that remember the attacker</h1>
+<p>Four detection agents (login, device, support, payment) each see one channel. Alone, every takeover step looks
+explainable. Pehchan stores each agent's risk signals in a shared Meko <em>signals</em> datapack, retrieves them with
+hybrid <code>context_search</code> before deciding, and promotes confirmed attacks into a separate <em>patterns</em>
+datapack — so the next, slightly different attack is recognised earlier. The coordinator's block is never a guess:
+every risky decision below is a real measured trace from the harness run.</p>
+<div class='stats'>
+<div class='stat'><b>12 / 12</b>takeovers caught (shared)</div>
+<div class='stat'><b>3.83</b>avg steps early</div>
+<div class='stat'><b>0</b>false-positive blocks</div>
+<div class='stat'><b>0 / 12</b>caught by isolated baseline</div>
+<div class='stat'><b>72</b>signals saved to Meko</div>
+<div class='stat'><b>92.1</b>context tokens / risky decision (est.)</div>
+</div>
+<h2>Three decisions, traced</h2>
+<div class='grid'>
+<article class='card'><h3>1 · Early block</h3><p class='meta'>2026-01-01T11:03:00Z · device agent · <code>e00131</code> · user u050</p><p><strong>Local rules:</strong> R-DEV-01 +20; R-DEV-02 +35; R-DEV-03 +10 → score 65</p><ul><li><code>context_search</code> score=0.2806498471744829 — user=u050 agent=support event=e00120 channel=support action=password_reset_request ts=2026-01-01T10:18:00Z rules=R-SUP-02,R-SUP-03,R-SUP-04 local_score=45 decision_at_save=step_up</li><li><code>context_search</code> score=0.27072797272720184 — user=u050 agent=login event=e00115 channel=login action=login_success_after_failures ts=2026-01-01T09:43:00Z rules=R-LOGIN-01,R-LOGIN-02,R-LOGIN-03,R-LOGIN-04 local_score=75 decisi</li><li><code>knowledgebase_search</code> score=0.9997157743211718 — Document: playbook
+Section: Pehchan fraud playbook (synthetic knowledge base) &gt; R-DEV-02 Impossible travel
+
+A new device appearing in a distant geography within 2 hours of the user</li></ul><p>Matched signals: <strong>2</strong> · Pattern ATO-1: <strong>False</strong></p><p class='decision'>Final 85 → <strong>block</strong></p><p class='expl'>device agent local score 65 from [&#x27;R-DEV-01&#x27;, &#x27;R-DEV-02&#x27;, &#x27;R-DEV-03&#x27;]. Meko signals search matched 2 prior signal(s) for user=u050: [&#x27;user=u050 agent=support event=e00120 channel=support action=password_reset_request ts=2026-01-01T10:18:00Z rules=R-SUP-02,R-SUP-03,R-SUP-04 local_score=45 decision_at_save=step_up&#x27;, &#x27;user=u050 agent=login event=e00115 channel=login action=login_success_after_failures ts=2026-01-01T09:43:00Z rules=R-LOGIN-01,R-LOGIN-02,R-LOGIN-03,R-LOGIN-04 local_score=75 decision_at_save=step_up&#x27;]. Final score 85 -&gt; block.</p></article>
+<article class='card'><h3>2 · Step-up, not a blind reset</h3><p class='meta'>2026-01-01T10:18:00Z · support agent · <code>e00120</code> · user u050</p><p><strong>Local rules:</strong> R-SUP-02 +20; R-SUP-03 +15; R-SUP-04 +10 → score 45</p><ul><li><code>context_search</code> score=0.27146254817639787 — user=u050 agent=login event=e00115 channel=login action=login_success_after_failures ts=2026-01-01T09:43:00Z rules=R-LOGIN-01,R-LOGIN-02,R-LOGIN-03,R-LOGIN-04 local_score=75 decisi</li><li><code>knowledgebase_search</code> score=0.9998548699493768 — Document: playbook
+Section: Pehchan fraud playbook (synthetic knowledge base) &gt; R-SUP-01 Password reset after login failures
+
+A password-reset request via support within 2 hours of</li></ul><p>Matched signals: <strong>1</strong> · Pattern ATO-1: <strong>False</strong></p><p class='decision'>Final 55 → <strong>step_up</strong></p><p class='expl'>support agent local score 45 from [&#x27;R-SUP-02&#x27;, &#x27;R-SUP-03&#x27;, &#x27;R-SUP-04&#x27;]. Meko signals search matched 1 prior signal(s) for user=u050: [&#x27;user=u050 agent=login event=e00115 channel=login action=login_success_after_failures ts=2026-01-01T09:43:00Z rules=R-LOGIN-01,R-LOGIN-02,R-LOGIN-03,R-LOGIN-04 local_score=75 decision_at_save=step_up&#x27;]. Final score 55 -&gt; step_up.</p></article>
+<article class='card'><h3>3 · Legitimate-but-odd: allowed</h3><p class='meta'>2026-01-01T08:47:00Z · support agent · <code>e00103</code> · user u012</p><p><strong>Local rules:</strong> R-SUP-02 +20; R-SUP-03 +5; R-SUP-04 +10 → score 35</p><ul><li>No Meko hits — decision rests on local rules alone.</li></ul><p>Matched signals: <strong>0</strong> · Pattern ATO-1: <strong>False</strong></p><p class='decision'>Final 35 → <strong>allow</strong></p><p class='expl'>support agent local score 35 from [&#x27;R-SUP-02&#x27;, &#x27;R-SUP-03&#x27;, &#x27;R-SUP-04&#x27;]. Meko signals search matched 0 prior signal(s) for user=u012: []. Final score 35 -&gt; allow.</p></article>
+</div>
+<h2>All 12 planted takeovers — Pehchan (shared memory)</h2>
+<table><tr><th>Takeover</th><th>Caught</th><th>First block step</th><th>Steps early</th><th>Step decisions</th></tr>
+<tr><td>ATO-01<br><small>u050 · ATO-1</small></td><td>Yes</td><td>3</td><td>2</td><td><small>s1=step_up · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-02<br><small>u064 · ATO-1</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-03<br><small>u043 · ATO-1</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-04<br><small>u118 · ATO-1</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-05<br><small>u140 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-06<br><small>u028 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-07<br><small>u058 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-08<br><small>u086 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=monitor · s3=block · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-09<br><small>u091 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-10<br><small>u068 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-11<br><small>u085 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr><tr><td>ATO-12<br><small>u111 · ATO-1v</small></td><td>Yes</td><td>1</td><td>4</td><td><small>s1=block · s2=step_up · s3=block · s4=block · s5=block</small></td></tr>
+</table>
+<h2>Same stream, isolated agents (baseline)</h2>
+<table><tr><th>Takeover</th><th>Caught</th><th>First block step</th><th>Steps early</th><th>Step decisions</th></tr>
+<tr><td>ATO-01<br><small>u050 · ATO-1</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-02<br><small>u064 · ATO-1</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-03<br><small>u043 · ATO-1</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-04<br><small>u118 · ATO-1</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-05<br><small>u140 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-06<br><small>u028 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-07<br><small>u058 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-08<br><small>u086 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-09<br><small>u091 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-10<br><small>u068 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-11<br><small>u085 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr><tr><td>ATO-12<br><small>u111 · ATO-1v</small></td><td>No</td><td>—</td><td>—</td><td><small>s1=step_up · s2=monitor · s3=step_up · s4=step_up · s5=step_up</small></td></tr>
+</table>
+<h2>How to run it</h2>
+<p>Install local Meko, start it, then <code>pip install -e . &amp;&amp; pehchan run</code>. Every run creates fresh
+<code>pehchan-signals-*</code> and <code>pehchan-patterns-*</code> datapacks, uploads the fraud playbook, and stores its
+summary report back as a Meko artifact. Full measured tables: <a href="metrics.md">metrics.md</a> ·
+walkthroughs: <a href="walkthroughs.md">walkthroughs.md</a> · code: <a href="https://github.com/Armstrong24/pehchan">github.com/Armstrong24/pehchan</a></p>
+<div class='warn'>Synthetic data only — 2,000 generated events with planted attacks and tricky legitimate users. No real user data, no paid APIs, no LLM calls: detection is deterministic rules plus Meko retrieval, so every number here is reproducible from the seed.</div>
+</main></body></html>

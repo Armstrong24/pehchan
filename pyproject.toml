@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pehchan"
+version = "1.0.0"
+description = "Pehchan — agents that remember the attacker: shared Meko context for account-takeover defence"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+pehchan = "pehchan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
